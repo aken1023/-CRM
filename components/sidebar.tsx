@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { CompanyLogo } from "@/components/company-logo"
 import {
@@ -17,7 +16,10 @@ import {
   Settings,
   Info,
   Hash,
+  ChevronDown,
+  ChevronRight,
 } from "lucide-react"
+import { useState } from "react"
 
 const navigation = [
   {
@@ -81,39 +83,82 @@ const navigation = [
 
 export function Sidebar() {
   const pathname = usePathname()
+  const [expandedItems, setExpandedItems] = useState<string[]>([])
+
+  const toggleExpanded = (itemName: string) => {
+    setExpandedItems((prev) =>
+      prev.includes(itemName) ? prev.filter((name) => name !== itemName) : [...prev, itemName],
+    )
+  }
 
   return (
-    <div className="flex h-full w-64 flex-col bg-white border-r">
-      <div className="flex h-16 items-center border-b px-6">
-        <a
-          href="https://www.wauyuan.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:opacity-80 transition-opacity"
-        >
-          <CompanyLogo />
-        </a>
+    <div className="sidebar">
+      <div className="sidebar-content">
+        {/* Logo Header */}
+        <div className="sidebar-header">
+          <a
+            href="https://www.wauyuan.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:opacity-80 transition-opacity duration-200"
+          >
+            <CompanyLogo />
+          </a>
+        </div>
+
+        {/* Navigation */}
+        <ScrollArea className="flex-1">
+          <nav className="sidebar-nav">
+            {navigation.map((item) => {
+              const isActive =
+                pathname === item.href || (item.subItems && item.subItems.some((subItem) => pathname === subItem.href))
+              const isExpanded = expandedItems.includes(item.name)
+              const hasSubItems = item.subItems && item.subItems.length > 0
+
+              return (
+                <div key={item.name} className="space-y-1">
+                  {hasSubItems ? (
+                    <button
+                      onClick={() => toggleExpanded(item.name)}
+                      className={cn("sidebar-nav-item", isActive && "active", "w-full justify-between")}
+                    >
+                      <div className="flex items-center">
+                        <item.icon className="sidebar-nav-icon" />
+                        <span>{item.name}</span>
+                      </div>
+                      {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    </button>
+                  ) : (
+                    <Link href={item.href} className={cn("sidebar-nav-item", isActive && "active")}>
+                      <item.icon className="sidebar-nav-icon" />
+                      <span>{item.name}</span>
+                    </Link>
+                  )}
+
+                  {/* Sub Items */}
+                  {hasSubItems && isExpanded && (
+                    <div className="ml-6 space-y-1">
+                      {item.subItems?.map((subItem) => {
+                        const isSubActive = pathname === subItem.href
+                        return (
+                          <Link
+                            key={subItem.name}
+                            href={subItem.href}
+                            className={cn("sidebar-nav-item", "text-xs", isSubActive && "active")}
+                          >
+                            <subItem.icon className="sidebar-nav-icon h-4 w-4" />
+                            <span>{subItem.name}</span>
+                          </Link>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </nav>
+        </ScrollArea>
       </div>
-      <ScrollArea className="flex-1 px-3 py-4">
-        <nav className="space-y-1">
-          {navigation.map((item) => {
-            const isActive = pathname === item.href
-            return (
-              <Button
-                key={item.name}
-                variant={isActive ? "secondary" : "ghost"}
-                className={cn("w-full justify-start", isActive && "bg-blue-50 text-blue-700 hover:bg-blue-50")}
-                asChild
-              >
-                <Link href={item.href}>
-                  <item.icon className="mr-2 h-4 w-4" />
-                  {item.name}
-                </Link>
-              </Button>
-            )
-          })}
-        </nav>
-      </ScrollArea>
     </div>
   )
 }
