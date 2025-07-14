@@ -16,6 +16,7 @@ import {
   Calendar,
   Settings,
   Info,
+  Hash,
 } from "lucide-react"
 
 const navigation = [
@@ -68,6 +69,13 @@ const navigation = [
     name: "系統設定",
     href: "/settings",
     icon: Settings,
+    subItems: [
+      {
+        name: "專案代碼管理",
+        href: "/settings/project-codes",
+        icon: Hash,
+      },
+    ],
   },
 ]
 

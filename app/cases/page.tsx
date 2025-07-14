@@ -13,6 +13,7 @@ import Link from "next/link"
 const cases = [
   {
     id: "P2024001",
+    projectCode: "P2024RE015", // 新增專案代碼
     client: "台積電股份有限公司",
     subject: "竹科廠房設備",
     purpose: "抵押擔保",
@@ -26,6 +27,7 @@ const cases = [
   },
   {
     id: "P2024002",
+    projectCode: "P2024RE016", // 新增專案代碼
     client: "聯發科技股份有限公司",
     subject: "新竹辦公大樓",
     purpose: "財務報表",
@@ -39,6 +41,7 @@ const cases = [
   },
   {
     id: "P2024003",
+    projectCode: "P2024IP003", // 新增專案代碼
     client: "鴻海精密工業股份有限公司",
     subject: "專利技術組合",
     purpose: "併購評估",
@@ -144,6 +147,7 @@ export default function CasesPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>案件編號</TableHead>
+                <TableHead>專案代碼</TableHead>
                 <TableHead>委託單位</TableHead>
                 <TableHead>評價標的</TableHead>
                 <TableHead>鑑價類型</TableHead>
@@ -158,6 +162,7 @@ export default function CasesPage() {
               {filteredCases.map((case_) => (
                 <TableRow key={case_.id}>
                   <TableCell className="font-medium">{case_.id}</TableCell>
+                  <TableCell className="font-mono font-medium">{case_.projectCode}</TableCell>
                   <TableCell>{case_.client}</TableCell>
                   <TableCell>{case_.subject}</TableCell>
                   <TableCell>
