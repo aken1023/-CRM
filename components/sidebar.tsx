@@ -20,61 +20,73 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { useState } from "react"
+import { useTranslations, useLocale } from 'next-intl'
 
-const navigation = [
+const getNavigation = (t: any, locale: string) => [
   {
-    name: "儀表板",
-    href: "/",
+    name: t('navigation.dashboard'),
+    key: "dashboard",
+    href: `/${locale}`,
     icon: LayoutDashboard,
   },
   {
-    name: "客戶管理",
-    href: "/customers",
+    name: t('navigation.customerManagement'),
+    key: "customers",
+    href: `/${locale}/customers`,
     icon: Users,
   },
   {
-    name: "案件管理",
-    href: "/cases",
+    name: t('navigation.caseManagement'),
+    key: "cases",
+    href: `/${locale}/cases`,
     icon: FileText,
   },
   {
-    name: "聯繫紀錄",
-    href: "/contacts",
+    name: t('navigation.contactRecords'),
+    key: "contacts",
+    href: `/${locale}/contacts`,
     icon: MessageSquare,
   },
   {
-    name: "報價合約",
-    href: "/quotes",
+    name: t('navigation.quotesContracts'),
+    key: "quotes",
+    href: `/${locale}/quotes`,
     icon: FileText,
   },
   {
-    name: "收款管理",
-    href: "/payments",
+    name: t('navigation.paymentManagement'),
+    key: "payments",
+    href: `/${locale}/payments`,
     icon: DollarSign,
   },
   {
-    name: "分析報表",
-    href: "/analytics",
+    name: t('navigation.analyticsReports'),
+    key: "analytics",
+    href: `/${locale}/analytics`,
     icon: TrendingUp,
   },
   {
-    name: "行事曆",
-    href: "/calendar",
+    name: t('navigation.calendar'),
+    key: "calendar",
+    href: `/${locale}/calendar`,
     icon: Calendar,
   },
   {
-    name: "公司簡介",
-    href: "/about",
+    name: t('navigation.companyInfo'),
+    key: "about",
+    href: `/${locale}/about`,
     icon: Info,
   },
   {
-    name: "系統設定",
-    href: "/settings",
+    name: t('navigation.systemSettings'),
+    key: "settings",
+    href: `/${locale}/settings`,
     icon: Settings,
     subItems: [
       {
-        name: "專案代碼管理",
-        href: "/settings/project-codes",
+        name: t('navigation.projectCodeManagement'),
+        key: "project-codes",
+        href: `/${locale}/settings/project-codes`,
         icon: Hash,
       },
     ],
@@ -83,11 +95,15 @@ const navigation = [
 
 export function Sidebar() {
   const pathname = usePathname()
+  const locale = useLocale()
+  const t = useTranslations()
   const [expandedItems, setExpandedItems] = useState<string[]>([])
 
-  const toggleExpanded = (itemName: string) => {
+  const navigation = getNavigation(t, locale)
+
+  const toggleExpanded = (itemKey: string) => {
     setExpandedItems((prev) =>
-      prev.includes(itemName) ? prev.filter((name) => name !== itemName) : [...prev, itemName],
+      prev.includes(itemKey) ? prev.filter((key) => key !== itemKey) : [...prev, itemKey],
     )
   }
 
@@ -112,14 +128,14 @@ export function Sidebar() {
             {navigation.map((item) => {
               const isActive =
                 pathname === item.href || (item.subItems && item.subItems.some((subItem) => pathname === subItem.href))
-              const isExpanded = expandedItems.includes(item.name)
+              const isExpanded = expandedItems.includes(item.key)
               const hasSubItems = item.subItems && item.subItems.length > 0
 
               return (
-                <div key={item.name} className="space-y-1">
+                <div key={item.key} className="space-y-1">
                   {hasSubItems ? (
                     <button
-                      onClick={() => toggleExpanded(item.name)}
+                      onClick={() => toggleExpanded(item.key)}
                       className={cn("sidebar-nav-item", isActive && "active", "w-full justify-between")}
                     >
                       <div className="flex items-center">
@@ -142,7 +158,7 @@ export function Sidebar() {
                         const isSubActive = pathname === subItem.href
                         return (
                           <Link
-                            key={subItem.name}
+                            key={subItem.key}
                             href={subItem.href}
                             className={cn("sidebar-nav-item", "text-xs", isSubActive && "active")}
                           >
