@@ -116,6 +116,7 @@
 - **狀態管理**：React Hooks
 - **表單處理**：React Hook Form
 - **日期處理**：date-fns
+ - **多國語系**：next-intl（預設 `zh-TW`，可切換 `en`）
 
 ### 後端技術棧
 - **運行環境**：Node.js
@@ -204,6 +205,12 @@ npm run dev
 ## 📖 使用說明
 
 ### 基本操作流程
+### 多國語系使用
+
+- 語言切換：頁面右上角可切換「繁體中文 / English」。
+- 儲存方式：選擇會寫入 `NEXT_LOCALE` cookie，重新整理後持續生效。
+- 技術實作：`middleware.ts` 啟用 cookie 語言，`i18n/request.ts` 載入 `messages/*.json`，`app/layout.tsx` 使用 `NextIntlClientProvider`。
+
 
 #### 1. 客戶管理
 1. 點擊「客戶管理」進入客戶列表
