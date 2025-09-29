@@ -17,7 +17,10 @@ import {
   MapPin,
 } from "lucide-react"
 
+import {useTranslations} from "next-intl"
+
 export default function AboutPage() {
+  const t = useTranslations("Sidebar")
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       {/* 公司標題區塊 */}
@@ -30,7 +33,7 @@ export default function AboutPage() {
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
             <Building2 className="h-6 w-6 text-blue-600" />
-            <span>公司簡介</span>
+            <span>{t("about")}</span>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">

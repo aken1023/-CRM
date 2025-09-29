@@ -12,14 +12,17 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Badge } from "@/components/ui/badge"
+import {useTranslations} from "next-intl"
+import {LanguageSwitcher} from "@/components/language-switcher"
 
 export function Header() {
+  const t = useTranslations("Header")
   return (
     <header className="flex h-16 items-center justify-between border-b bg-white px-6">
       <div className="flex items-center space-x-4">
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="搜尋客戶、案件..." className="w-64 pl-8" />
+          <Input placeholder={t("searchPlaceholder")} className="w-64 pl-8" />
         </div>
 
         {/* 新增回公司首頁按鈕 */}
@@ -31,7 +34,7 @@ export function Header() {
             className="flex items-center space-x-1"
           >
             <Building2 className="h-4 w-4" />
-            <span className="hidden sm:inline">回公司首頁</span>
+            <span className="hidden sm:inline">{t("backHome")}</span>
           </a>
         </Button>
       </div>
@@ -42,6 +45,7 @@ export function Header() {
           <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 text-xs">3</Badge>
         </Button>
 
+        <LanguageSwitcher />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon">
@@ -49,12 +53,12 @@ export function Header() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>我的帳戶</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("myAccount")}</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>個人設定</DropdownMenuItem>
-            <DropdownMenuItem>系統偏好</DropdownMenuItem>
+            <DropdownMenuItem>{t("profile")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("preferences")}</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>登出</DropdownMenuItem>
+            <DropdownMenuItem>{t("logout")}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

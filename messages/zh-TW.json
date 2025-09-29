@@ -1,0 +1,90 @@
+{
+  "Header": {
+    "searchPlaceholder": "搜尋客戶、案件...",
+    "backHome": "回公司首頁",
+    "myAccount": "我的帳戶",
+    "profile": "個人設定",
+    "preferences": "系統偏好",
+    "logout": "登出"
+  },
+  "Sidebar": {
+    "dashboard": "儀表板",
+    "customers": "客戶管理",
+    "cases": "案件管理",
+    "contacts": "聯繫紀錄",
+    "quotes": "報價合約",
+    "payments": "收款管理",
+    "analytics": "分析報表",
+    "calendar": "行事曆",
+    "about": "公司簡介",
+    "settings": "系統設定",
+    "projectCodes": "專案代碼管理"
+  },
+  "Dashboard": {
+    "title": "CRM 儀表板",
+    "todaySchedule": "今日行程",
+    "tabs": {
+      "overview": "總覽",
+      "sales": "業務狀況",
+      "finance": "財務狀況"
+    },
+    "cards": {
+      "totalCustomers": "總客戶數",
+      "inProgressCases": "進行中案件",
+      "monthlyRevenue": "本月營收",
+      "overdueReceivables": "逾期應收"
+    },
+    "metrics": {
+      "vsLastMonth": "+{percent}% 較上月",
+      "addedThisWeek": "+{count} 本週新增",
+      "needFollowUp": "需要追蹤 {count} 筆"
+    },
+    "section": {
+      "important": "近期重要事項",
+      "quickActions": "快速操作",
+      "quickActionsDesc": "常用功能快速入口",
+      "urgent": "緊急",
+      "reminder": "提醒",
+      "meeting": "會議",
+      "tsmcQuoteDue": "台積電案件報價截止",
+      "submitBy": "今日 {time} 前需提交",
+      "mediatekOverdue": "聯發科付款逾期",
+      "overdueDays": "逾期 {days} 天，金額 {amount}",
+      "foxconnVisit": "鴻海集團拜訪",
+      "tomorrowTime": "明日 {time}",
+      "handle": "處理",
+      "collect": "催收",
+      "view": "查看"
+    },
+    "quick": {
+      "newCustomer": "新增客戶",
+      "newCase": "建立案件",
+      "newQuote": "製作報價",
+      "newContact": "記錄聯繫"
+    },
+    "sales": {
+      "ranking": "業務績效排行",
+      "caseType": "案件類型分布",
+      "realEstate": "不動產鑑價",
+      "movable": "動產鑑價",
+      "intangible": "無形資產"
+    },
+    "finance": {
+      "arStatus": "應收帳款狀況",
+      "notOverdue": "未逾期",
+      "overdue1to30": "逾期 1-30 天",
+      "overdue30plus": "逾期 30+ 天",
+      "thisMonthReceipts": "本月收款",
+      "achievementRate": "目標達成率 {percent}%",
+      "toInvoice": "待開發票",
+      "totalCount": "{count} 筆",
+      "totalAmount": "總金額 {amount}"
+    }
+  },
+  "Language": {
+    "label": "語言",
+    "zhTW": "繁體中文",
+    "en": "English"
+  }
+}
+

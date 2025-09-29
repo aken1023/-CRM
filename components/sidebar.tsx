@@ -20,60 +20,61 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { useState } from "react"
+import {useTranslations} from "next-intl"
 
 const navigation = [
   {
-    name: "儀表板",
+    name: "Sidebar.dashboard",
     href: "/",
     icon: LayoutDashboard,
   },
   {
-    name: "客戶管理",
+    name: "Sidebar.customers",
     href: "/customers",
     icon: Users,
   },
   {
-    name: "案件管理",
+    name: "Sidebar.cases",
     href: "/cases",
     icon: FileText,
   },
   {
-    name: "聯繫紀錄",
+    name: "Sidebar.contacts",
     href: "/contacts",
     icon: MessageSquare,
   },
   {
-    name: "報價合約",
+    name: "Sidebar.quotes",
     href: "/quotes",
     icon: FileText,
   },
   {
-    name: "收款管理",
+    name: "Sidebar.payments",
     href: "/payments",
     icon: DollarSign,
   },
   {
-    name: "分析報表",
+    name: "Sidebar.analytics",
     href: "/analytics",
     icon: TrendingUp,
   },
   {
-    name: "行事曆",
+    name: "Sidebar.calendar",
     href: "/calendar",
     icon: Calendar,
   },
   {
-    name: "公司簡介",
+    name: "Sidebar.about",
     href: "/about",
     icon: Info,
   },
   {
-    name: "系統設定",
+    name: "Sidebar.settings",
     href: "/settings",
     icon: Settings,
     subItems: [
       {
-        name: "專案代碼管理",
+        name: "Sidebar.projectCodes",
         href: "/settings/project-codes",
         icon: Hash,
       },
@@ -84,6 +85,7 @@ const navigation = [
 export function Sidebar() {
   const pathname = usePathname()
   const [expandedItems, setExpandedItems] = useState<string[]>([])
+  const t = useTranslations()
 
   const toggleExpanded = (itemName: string) => {
     setExpandedItems((prev) =>
@@ -124,14 +126,14 @@ export function Sidebar() {
                     >
                       <div className="flex items-center">
                         <item.icon className="sidebar-nav-icon" />
-                        <span>{item.name}</span>
+                        <span>{t(item.name)}</span>
                       </div>
                       {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                     </button>
                   ) : (
                     <Link href={item.href} className={cn("sidebar-nav-item", isActive && "active")}>
                       <item.icon className="sidebar-nav-icon" />
-                      <span>{item.name}</span>
+                      <span>{t(item.name)}</span>
                     </Link>
                   )}
 
@@ -147,7 +149,7 @@ export function Sidebar() {
                             className={cn("sidebar-nav-item", "text-xs", isSubActive && "active")}
                           >
                             <subItem.icon className="sidebar-nav-icon h-4 w-4" />
-                            <span>{subItem.name}</span>
+                            <span>{t(subItem.name)}</span>
                           </Link>
                         )
                       })}

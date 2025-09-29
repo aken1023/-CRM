@@ -1,0 +1,90 @@
+{
+  "Header": {
+    "searchPlaceholder": "Search customers, cases...",
+    "backHome": "Back to Company",
+    "myAccount": "My Account",
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "logout": "Sign out"
+  },
+  "Sidebar": {
+    "dashboard": "Dashboard",
+    "customers": "Customers",
+    "cases": "Cases",
+    "contacts": "Contacts",
+    "quotes": "Quotes & Contracts",
+    "payments": "Payments",
+    "analytics": "Analytics",
+    "calendar": "Calendar",
+    "about": "About Company",
+    "settings": "Settings",
+    "projectCodes": "Project Codes"
+  },
+  "Dashboard": {
+    "title": "CRM Dashboard",
+    "todaySchedule": "Today",
+    "tabs": {
+      "overview": "Overview",
+      "sales": "Sales",
+      "finance": "Finance"
+    },
+    "cards": {
+      "totalCustomers": "Total Customers",
+      "inProgressCases": "Open Cases",
+      "monthlyRevenue": "Monthly Revenue",
+      "overdueReceivables": "Overdue Receivables"
+    },
+    "metrics": {
+      "vsLastMonth": "+{percent}% vs last month",
+      "addedThisWeek": "+{count} added this week",
+      "needFollowUp": "{count} to follow up"
+    },
+    "section": {
+      "important": "Recent Important Items",
+      "quickActions": "Quick Actions",
+      "quickActionsDesc": "Shortcuts to common tasks",
+      "urgent": "Urgent",
+      "reminder": "Reminder",
+      "meeting": "Meeting",
+      "tsmcQuoteDue": "TSMC quote deadline",
+      "submitBy": "Submit by {time} today",
+      "mediatekOverdue": "MediaTek payment overdue",
+      "overdueDays": "Overdue {days} days, amount {amount}",
+      "foxconnVisit": "Foxconn group visit",
+      "tomorrowTime": "Tomorrow {time}",
+      "handle": "Handle",
+      "collect": "Collect",
+      "view": "View"
+    },
+    "quick": {
+      "newCustomer": "New Customer",
+      "newCase": "Create Case",
+      "newQuote": "Make Quote",
+      "newContact": "Log Contact"
+    },
+    "sales": {
+      "ranking": "Sales Ranking",
+      "caseType": "Case Type Distribution",
+      "realEstate": "Real Estate Valuation",
+      "movable": "Movable Asset Valuation",
+      "intangible": "Intangible Assets"
+    },
+    "finance": {
+      "arStatus": "Accounts Receivable Status",
+      "notOverdue": "Not overdue",
+      "overdue1to30": "Overdue 1-30 days",
+      "overdue30plus": "Overdue 30+ days",
+      "thisMonthReceipts": "This Month's Receipts",
+      "achievementRate": "Achievement rate {percent}%",
+      "toInvoice": "To Invoice",
+      "totalCount": "{count} items",
+      "totalAmount": "Total {amount}"
+    }
+  },
+  "Language": {
+    "label": "Language",
+    "zhTW": "Traditional Chinese",
+    "en": "English"
+  }
+}
+
